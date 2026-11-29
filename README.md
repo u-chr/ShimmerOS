@@ -1,4 +1,4 @@
-# ShimmerOS
+# Shimmer OS
 An extremely performance &amp; privacy-focused playbook designed to get the absolute most out of Windows.
 
 This playbook is **NOT** designed for people who use:
@@ -11,7 +11,7 @@ If you need any of the above, don't be surprised when you realize such features 
 
 This playbook is designed to be as lightweight and clean as possible while also significantly improving the responsiveness, performance, stability and usability of Windows.
 
-Supports Windows 10 20H2-22H2, IoT LTSC & Windows 11 21H2-26H2
+Supports Windows 10 20H2 to 22H2, IoT LTSC & Windows 11 21H2 to 26H2
 
 #### README TBD
 
