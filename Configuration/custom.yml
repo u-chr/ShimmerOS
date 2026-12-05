@@ -66,21 +66,21 @@ actions:
   - !download: {git: 'https://github.com/abbodi1406/vcredist', regex: '^VisualCppRedist_AIO_x86_x64\.exe$', destination: '%temp%\vcredist.exe', overwrite: true}
 
   - !status: {status: 'Installing VCRedist'}
-  - !cmd: {command: '"%temp%\vcredist.exe" /ai /gm2', wait: true}
+  - !cmd: {command: '"%temp%\vcredist.exe" /ai /gm2', wait: true, runas: currentUserElevated}
 
   - !status: {status: 'Downloading DirectX'}
   - !download: {url: 'https://download.microsoft.com/download/8/4/A/84A35BF1-DAFE-4AE8-82AF-AD2AE20B6B14/directx_Jun2010_redist.exe', destination: '%temp%\DirectX.exe', overwrite: true}
   
   - !status: {status: 'Installing DirectX'}
-  - !cmd: {command: '"%temp%\DirectX.exe" /Q /C /T:%temp%\DirectX', wait: true}
-  - !cmd: {command: '"%temp%\DirectX\DXSETUP.exe" /silent', wait: true}
+  - !cmd: {command: '"%temp%\DirectX.exe" /Q /C /T:%temp%\DirectX', wait: true, runas: currentUserElevated}
+  - !cmd: {command: '"%temp%\DirectX\DXSETUP.exe" /silent', wait: true, runas: currentUserElevated}
   - !file: {path: '%temp%\DirectX'}
 
   - !status: {status: 'Downloading 7-Zip'}
   - !download: {git: 'https://github.com/ip7z/7zip', regex: '^7z.*-x64\.exe$', destination: '%temp%\7Zip.exe', overwrite: true}
   
   - !status: {status: 'Installing 7-Zip'}
-  - !cmd: {command: '"%temp%\7Zip.exe" /S', wait: true}
+  - !cmd: {command: '"%temp%\7Zip.exe" /S', wait: true, runas: currentUserElevated}
 
   - !status: {status: 'Downloading StartAllBack'}
   - !download: {url: 'https://www.startallback.com/download.php', destination: '%temp%\StartAllBack.exe', option: "install-startallback", overwrite: true}
@@ -89,7 +89,7 @@ actions:
   - !registryValue: {path: 'HKCU\Software\StartIsBack', value: 'LegacyTaskbar', type: REG_DWORD, data: '0', option: "install-startallback"}
   - !registryValue: {path: 'HKCU\Software\StartIsBack', value: 'FrameStyle', type: REG_DWORD, data: '0', option: "install-startallback"}
   - !registryValue: {path: 'HKCU\Software\StartIsBack', value: 'WelcomeShown', type: REG_DWORD, data: '3', option: "install-startallback"}
-  - !cmd: {command: '"%temp%\StartAllBack.exe" /install /silent /allusers', option: "install-startallback", wait: true}
+  - !cmd: {command: '"%temp%\StartAllBack.exe" /install /silent /allusers', option: "install-startallback", wait: true, runas: currentUserElevated}
 
   - !status: {status: 'Downloading Shimmer Software'}
   - !download: {url: 'https://github.com/loplxl/ShimmerOS/releases/latest/download/Shimmer.zip', destination: '%temp%\Shimmer.zip', overwrite: true}
@@ -111,7 +111,7 @@ actions:
 
   # Remove OneDrive
   - !writeStatus: {status: 'Removing OneDrive'}
-  - !run: {exe: 'onedrive.bat', exeDir: true}  
+  - !run: {exe: 'onedrive.bat', exeDir: true, runas: currentUserElevated}
   
   # Microsoft Edge
   - !writeStatus: {status: 'Removing Microsoft Edge'}
@@ -365,13 +365,13 @@ actions:
   
   # Disable Devices
   - !writeStatus: {status: 'Disabling Devices'}
-  - !powerShell: {command: '.\disablepnp.ps1', wait: true, exeDir: true, wait: true}
+  - !powerShell: {command: '.\disablepnp.ps1', wait: true, exeDir: true, runas: currentUserElevated}
      
   # Power Saving
   - !writeStatus: {status: 'Disabling Power Saving'}
-  - !run: {exe: 'power-saving.bat', exeDir: true, option: "disable-power-saving", wait: true} 
-  - !powerShell: {command: '.\powerplan.ps1', exeDir: true, option: "disable-power-saving", wait: true}
-  - !powerShell: {command: 'C:\Shimmer\Temp\set-state.ps1 -Set Power_Saving=0', option: "disable-power-saving", wait: true}
+  - !run: {exe: 'power-saving.bat', exeDir: true, option: "disable-power-saving", wait: true, runas: currentUserElevated} 
+  - !powerShell: {command: '.\powerplan.ps1', exeDir: true, option: "disable-power-saving", wait: true, runas: currentUserElevated}
+  - !powerShell: {command: 'C:\Shimmer\Temp\set-state.ps1 -Set Power_Saving=0', option: "disable-power-saving", wait: true, runas: currentUserElevated}
 
   # Registry Tweaks
   - !writeStatus: {status: 'Registry Tweaks'}
@@ -418,7 +418,7 @@ actions:
   - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Windows', value: 'RITdemonTimerPowerSaveElapse', type: REG_DWORD, data: '10'}
   
   # Automatic Optimal Win32PrioritySeperation Determination
-  - !powerShell: {command: '$m=(Get-CimInstance Win32_Processor|Measure L3CacheSize -Max).Maximum/1KB;$v=if($m-lt 16){24}elseif($m-lt 33){40}else{36};Set-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Control\PriorityControl Win32PrioritySeparation $v -Type DWord;"L3: $m MB -> $v"', wait: true}
+  - !powerShell: {command: '$m=(Get-CimInstance Win32_Processor|Measure-Object L3CacheSize -Maximum).Maximum/1KB;$v=if($m -lt 16){24}elseif($m -lt 33){40}else{36};Set-ItemProperty -Path HKLM:\SYSTEM\CurrentControlSet\Control\PriorityControl -Name Win32PrioritySeparation -Value $v -Type DWord;Write-Host L3 $m MB value $v', wait: true}
   
   # Fix for rendering issues related to some Chromium based applications on 24H2+
   - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\DWM', value: 'OverlayMinFPS', type: REG_DWORD, data: '0'}
@@ -817,8 +817,8 @@ actions:
   - !taskKill: {name: 'SystemSettings'}
   - !taskKill: {name: 'ShellExperienceHost'}
   - !run: {exe: 'explorer.exe', wait: false}
-  - !powerShell: {command: '.\wallpaper.ps1 -Mode Desktop -ImagePath $env:systemroot\Web\Wallpaper\Shimmer\img0.jpg', exeDir: true}
-  - !powerShell: {command: '.\wallpaper.ps1 -Mode LockScreen -ImagePath $env:systemroot\Web\Wallpaper\Shimmer\img0.jpg', exeDir: true}
+  - !powerShell: {command: '.\wallpaper.ps1 -Mode Desktop -ImagePath $env:systemroot\Web\Wallpaper\Shimmer\img0.jpg', exeDir: true, runas: currentUserElevated}
+  - !powerShell: {command: '.\wallpaper.ps1 -Mode LockScreen -ImagePath $env:systemroot\Web\Wallpaper\Shimmer\img0.jpg', exeDir: true, runas: currentUserElevated}
 
   # Scheduled Tasks
   - !writeStatus: {status: 'Disabling Scheduled Tasks'}
@@ -938,7 +938,7 @@ actions:
   - !scheduledTask: {path: '\Microsoft\Windows\WindowsUpdate\sihpostreboot', operation: disable, ignoreErrors: true}
 
   # Clean Context Menus
-  - !cmd: {command: '"reg import runasti.reg', exeDir: true, wait: true}
+  - !cmd: {command: 'reg import runasti.reg', exeDir: true, wait: true}
   - !registryKey: {path: 'HKCR\*\shell\pintohomefile'}
   - !registryKey: {path: 'HKCR\*\shellex\ContextMenuHandlers\ModernSharing'}
   - !registryKey: {path: 'HKCR\*\shellex\ContextMenuHandlers\Sharing'}
