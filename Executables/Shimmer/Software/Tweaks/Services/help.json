@@ -1,0 +1,4 @@
+{
+	"description":"Applies Shimmer's service optimizations\nOn - Optimized\nOff - Windows Default",
+	"requirement": "nsudo"
+}
