@@ -26,10 +26,10 @@ reg delete "HKLM\SYSTEM\CurrentControlSet\Control\Power" /v EnergyEstimationEnab
 reg delete "HKLM\SYSTEM\CurrentControlSet\Control\Power" /v IdleProcessorsRequireQosManagement /f
 reg delete "HKLM\SYSTEM\CurrentControlSet\Control\Power" /v PlatformRoleOverride /f
 reg delete "HKLM\SYSTEM\CurrentControlSet\Control\Power" /v PlatformAoAcOverride /f
-reg delete "HKLM\SYSTEM\CurrentControlSet\Control\Power" /v MSDisabled /f
 reg delete "HKLM\SYSTEM\CurrentControlSet\Control\Power" /v CoalescingFlushInterval /f
 reg delete "HKLM\SYSTEM\CurrentControlSet\Control\Power" /v CoalescingTimerInterval /f
 reg delete "HKLM\SYSTEM\CurrentControlSet\Control\Power" /v EventProcessorEnabled /f
+reg delete "HKLM\SYSTEM\CurrentControlSet\Control\Power" /v PoFxSystemIrpWaitForReportDevicePowered /f
 reg delete "HKLM\SYSTEM\CurrentControlSet\Services\stornvme\Parameters\Device" /v IdlePowerMode /f
 reg delete "HKLM\SYSTEM\CurrentControlSet\Services\stornvme\Parameters\Device" /v DisableDSTThrottle /f
 reg delete "HKLM\SYSTEM\CurrentControlSet\Control\Classpnp" /v NVMeDisablePerfThrottling /f
