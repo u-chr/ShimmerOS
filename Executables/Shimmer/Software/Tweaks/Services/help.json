@@ -1,4 +1,4 @@
 {
-	"description":"Applies Shimmer's service optimizations\nOn - Optimized\nOff - Windows Default",
+	"description":"Applies Shimmer's service optimizations, should only be disabled for troubleshooting purposes as a last resort.\nOn - Optimized\nOff - Windows Default",
 	"requirement": "nsudo"
 }
