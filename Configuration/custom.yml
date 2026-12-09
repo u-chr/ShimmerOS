@@ -581,8 +581,6 @@ actions:
   - !service: {name: 'GameInputSvc', operation: change, startup: 4}
   - !service: {name: 'icssvc', operation: change, startup: 4}
   - !service: {name: 'intelpmt', operation: change, startup: 4}
-  - !service: {name: 'IKEEXT', operation: change, startup: 4}
-  - !service: {name: 'iphlpsvc', operation: change, startup: 4}
   - !service: {name: 'kdnic', operation: change, startup: 4}
   - !service: {name: 'LanmanServer', operation: change, startup: 4}
   - !service: {name: 'lfsvc', operation: change, startup: 4}
@@ -632,7 +630,6 @@ actions:
   - !service: {name: 'wecsvc', operation: change, startup: 4}
   - !service: {name: 'wercplsupport', operation: change, startup: 4}
   - !service: {name: 'WerSvc', operation: change, startup: 4}
-  - !service: {name: 'WinHttpAutoProxySvc', operation: change, startup: 4}
   - !service: {name: 'wisvc', operation: change, startup: 4}
   - !service: {name: 'wmiApSrv', operation: change, startup: 4}
   - !service: {name: 'WPCMonSvc', operation: change, startup: 4}
